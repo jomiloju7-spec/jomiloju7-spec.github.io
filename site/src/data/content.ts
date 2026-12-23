@@ -88,6 +88,7 @@ export const certifications = [
 export const hackathons = [
   { name: 'USAII Global AI Hackathon — Finalist, Graduate Track', issuer: 'United States Artificial Intelligence Institute', year: '2026', placeholder: false },
   { name: 'Frontier Engineering Challenge', issuer: 'Micro1', year: '2026', placeholder: false },
+  { name: 'Open Agent Hackathon — Certified AI Data Harness Solution Developer', issuer: 'Zetaris', year: '2026', placeholder: false },
 ];
 
 export const memberships = [

@@ -19,6 +19,7 @@ const orgLogos: Record<string, string> = {
   'United States Artificial Intelligence Institute': '/usaii-logo.png',
   Micro1: '/micro1-logo.png',
   Cowrywise: '/cowrywise-logo.png',
+  Zetaris: '/zetaris-logo.png',
 };
 
 export function OrgLogo({ issuer, size = 22, fallback }: { issuer: string; size?: number; fallback: ReactNode }) {
