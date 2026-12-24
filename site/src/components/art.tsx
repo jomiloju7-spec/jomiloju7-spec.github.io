@@ -18,7 +18,57 @@ export function Filter({ label }: { label?: string }) {
         <path d="M12,166H488" stroke={ink} strokeWidth="14" strokeDasharray="26 12" />
         <circle cx="250" cy="260" r="15" fill="#fff" stroke={ink} strokeWidth="6" />
         <path d="M270,264L382,314" stroke={ink} strokeWidth="2.5" />
-        <text x="392" y="322" className="art-text">Me</text>
+        <text x="388" y="322" className="art-text">Selected</text>
+        <rect x="225" y="334" width="50" height="12" fill={ink} />
+      </svg>
+    </div>
+  );
+}
+
+const Blades = ({ x, y, r }: { x: number; y: number; r: number }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <g className="blades" data-spin="">
+      {[0, 120, 240].map((a) => (
+        <path key={a} d={`M-5,0L-9,${-r * 0.3}L0,${-r}L6,${-r * 0.3}L5,0Z`} transform={`rotate(${a})`} fill="#fff" stroke={ink} strokeWidth="5" strokeLinejoin="round" />
+      ))}
+    </g>
+    <circle r="9" fill={ink} />
+  </g>
+);
+
+/** A small turbine, for a badge that has no logo. */
+export const TurbineMark = () => (
+  <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+    <rect width="44" height="44" fill={pipe} />
+    <g fill="#fff">
+      <path d="M21,20H23L24.5,42H19.5Z" />
+      {[0, 120, 240].map((a) => <path key={a} d="M20.5,18L19,12L22,2L24,12L23.5,18Z" transform={`rotate(${a} 22 18)`} />)}
+      <circle cx="22" cy="18" r="2.6" />
+    </g>
+  </svg>
+);
+
+/** The pipe feeds a tank with wind and solar power standing in it. */
+export function Energy({ label }: { label?: string }) {
+  return (
+    <div className="filter">
+      {label && <p className="note">{label}</p>}
+      <svg viewBox="8 8 484 342" data-pipe="drop" aria-hidden="true">
+        <rect x="12" y="12" width="476" height="328" rx="26" fill="#fff" stroke={ink} strokeWidth="7" />
+        <circle cx="262" cy="84" r="32" fill="var(--valve)" stroke={ink} strokeWidth="6" />
+        <g stroke={ink} strokeWidth="6" strokeLinecap="round">
+          {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => <path key={a} d="M262,38V29" transform={`rotate(${a} 262 84)`} />)}
+        </g>
+        <path d="M94,130H106L112,280H88Z" fill="#fff" stroke={ink} strokeWidth="6" strokeLinejoin="round" />
+        <path d="M185,172H195L200,280H180Z" fill="#fff" stroke={ink} strokeWidth="6" strokeLinejoin="round" />
+        <g stroke={ink} strokeWidth="6" strokeLinejoin="round">
+          <path d="M352,214V280M412,214V280" />
+          <path d="M306,238L332,158H462L436,238Z" fill={pipe} />
+          <path d="M371,238L397,158M319,198H449" strokeWidth="4" />
+        </g>
+        <path d="M15.5,270Q45,256 75,270T135,270T195,270T255,270T315,270T375,270T435,270T484.5,270V314A22,22 0 0 1 462,336.5H38A22,22 0 0 1 15.5,314Z" fill={pipe} stroke={ink} strokeWidth="5" />
+        <Blades x={100} y={122} r={84} />
+        <Blades x={190} y={166} r={62} />
         <rect x="225" y="334" width="50" height="12" fill={ink} />
       </svg>
     </div>
@@ -59,7 +109,7 @@ function Dial() {
   );
 }
 
-const DRAWINGS: Record<Exclude<Art, 'filter'> | 'plain', { height: number; body: React.ReactNode }> = {
+const DRAWINGS: Record<Exclude<Art, 'filter' | 'energy'> | 'plain', { height: number; body: React.ReactNode }> = {
   camera: {
     height: 250,
     body: (
@@ -91,13 +141,15 @@ const DRAWINGS: Record<Exclude<Art, 'filter'> | 'plain', { height: number; body:
           <path d="M36,392V92M24,380H510M28,106L36,90L44,106M496,372L512,380L496,388" />
           <path d="M50,130H510" strokeWidth="2.5" strokeDasharray="10 9" />
         </g>
-        <text x="54" y="100" className="art-text">Temperature</text>
+        <text x="54" y="88" className="art-text">Temperature</text>
+        <text x="510" y="118" textAnchor="end" className="art-text">Hot bath</text>
+        <text x="222" y="262" className="art-text">Thermometer reading</text>
         <text x="510" y="412" textAnchor="end" className="art-text">Time</text>
       </>
     ),
   },
   venturi: {
-    height: 190,
+    height: 274,
     body: (
       <>
         {/* Hides the full-width pipe so the narrow throat shows. */}
@@ -114,6 +166,9 @@ const DRAWINGS: Record<Exclude<Art, 'filter'> | 'plain', { height: number; body:
         <Tube x={366} foot={136} level={70} />
         <Flange x={136} />
         <Flange x={384} />
+        <path d="M252,170V206" stroke={ink} strokeWidth="2.5" />
+        <text x="252" y="228" textAnchor="middle" className="art-text">Where the pipe narrows, liquid</text>
+        <text x="252" y="258" textAnchor="middle" className="art-text">speeds up and pressure drops</text>
       </>
     ),
   },
@@ -121,7 +176,7 @@ const DRAWINGS: Record<Exclude<Art, 'filter'> | 'plain', { height: number; body:
 };
 
 export function Drawing({ art }: { art?: Art }) {
-  const kind = !art || art === 'filter' ? 'plain' : art;
+  const kind = !art || art === 'filter' || art === 'energy' ? 'plain' : art;
   const { height, body } = DRAWINGS[kind];
   return (
     <svg className={`drawing drawing-${kind}`} data-slot={kind} viewBox={`0 0 520 ${height}`} aria-hidden="true">

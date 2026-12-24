@@ -33,7 +33,7 @@ export function Pipeline({ children }: { children: ReactNode }) {
     };
   }, [measure]);
 
-  // Tags swing once, the first time they are seen.
+  // Tags swing and turbines spin once, the first time they are seen.
   useEffect(() => {
     const seen = new IntersectionObserver(
       (entries) =>
@@ -44,7 +44,7 @@ export function Pipeline({ children }: { children: ReactNode }) {
         }),
       { threshold: 0.35 },
     );
-    page.current!.querySelectorAll('[data-slot="tag"]').forEach((el) => seen.observe(el));
+    page.current!.querySelectorAll('[data-slot="tag"], [data-spin]').forEach((el) => seen.observe(el));
     return () => seen.disconnect();
   }, []);
 
