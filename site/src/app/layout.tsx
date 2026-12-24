@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   authors: [{ name: profile.name, url: siteUrl }],
   openGraph: { type: 'website', url: siteUrl, title, description: profile.description, siteName: profile.name },
   twitter: { card: 'summary', title, description: profile.description },
-  icons: { icon: '/favicon.svg' },
+  icons: { icon: '/favicon.svg?v=2' },
 };
 
 export const viewport: Viewport = { themeColor: '#BDE5D8' };

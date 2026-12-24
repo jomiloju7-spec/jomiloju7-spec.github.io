@@ -29,7 +29,7 @@ export function Header() {
         {nav.map((item) => (
           <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>{item.label}</Link>
         ))}
-        <a className="button button-red" href={`mailto:${profile.email}`}>Email me</a>
+        <a className="button button-valve" href={`mailto:${profile.email}`}>Email me</a>
       </nav>
     </header>
   );

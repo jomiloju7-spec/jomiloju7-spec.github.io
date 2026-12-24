@@ -4,7 +4,7 @@
   --mint: #bde5d8;
   --pale: #f0f6f7;
   --sky: #cfe0f2;
-  --red: #c8102e;
+  --valve: #ff8e8e;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -64,7 +64,7 @@ p, dd { text-wrap: pretty; }
 .button { display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; font-size: 18px; font-weight: 700; text-decoration: none; transition: transform 0.16s ease; }
 .button:hover { transform: translateY(-2px); }
 .button:active { transform: none; }
-.button-red { background: var(--red); color: #fff; }
+.button-valve { background: var(--valve); color: var(--ink); }
 .button-ink { background: var(--ink); color: #fff; }
 .button-white { background: #fff; color: var(--ink); }
 .buttons { display: flex; flex-wrap: wrap; gap: 12px; }

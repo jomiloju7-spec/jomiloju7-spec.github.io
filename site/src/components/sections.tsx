@@ -263,7 +263,7 @@ export function ContactSection() {
           <h2>{c.contact.heading}</h2>
           <p>{c.contact.blurb}</p>
           <p className="buttons">
-            <a className="button button-red" href={`mailto:${c.profile.email}`}>Email me</a>
+            <a className="button button-valve" href={`mailto:${c.profile.email}`}>Email me</a>
             <a className="button button-white" href={c.profile.resumeUrl}>Download my CV</a>
           </p>
         </div>

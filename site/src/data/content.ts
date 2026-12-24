@@ -100,7 +100,7 @@ export const hero = {
     cloud: 'cleaner industry,',
     after: 'from choosing materials to tuning the process.',
   },
-  wheelHint: 'Turn the red wheel and the line opens',
+  wheelHint: 'Turn the coral wheel and the line opens',
   badges: [
     { lines: ['CNN Academy', 'Fellow ’25'], logo: logos.cnn },
     { lines: ['Graduating', '2028'], logo: logos.unilag },
