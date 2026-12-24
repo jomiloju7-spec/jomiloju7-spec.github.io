@@ -75,7 +75,7 @@ export const siteUrl = 'https://jomiloju7-spec.github.io';
 
 export const profile = {
   name: 'Oluwajomiloju Dare-Esan',
-  location: 'Lagos, Nigeria',
+  location: 'Nigeria',
   email: 'jomilojudareesan7@gmail.com',
   linkedin: 'https://www.linkedin.com/in/jomidareesan',
   github: 'https://github.com/jomiloju7-spec',
