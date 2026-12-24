@@ -85,7 +85,7 @@ export const logos = {
   unoCinco: logo('uno-cinco', 200, 200, 'Uno Punto Cinco'),
   unilag: logo('unilag', 403, 395, 'University of Lagos'),
   usaii: logo('usaii', 242, 42, 'USAII'),
-  zetaris: logo('zetaris', 218, 274, 'Zetaris'),
+  zetaris: logo('zetaris', 244, 42, 'Zetaris'),
 };
 
 export const siteUrl = 'https://jomiloju7-spec.github.io';

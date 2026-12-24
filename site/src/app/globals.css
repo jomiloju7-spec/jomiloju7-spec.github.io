@@ -339,6 +339,14 @@ li[data-seen] .tag { animation: swing 2s linear; }
   .contact-valve { --w: min(100cqw - 36px, 420px); width: var(--w); margin-left: calc(32px - 76px - var(--w) / 10); }
 }
 
+/* Drawings grow with the screen, so their labels need smaller units to stay at text size. */
+@media (min-width: 560px) and (max-width: 859.98px) {
+  .art-text { font-size: 18px; }
+}
+@media (min-width: 700px) and (max-width: 859.98px) {
+  .drawing .art-text { font-size: 14px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .fill-in { animation: none; stroke-dashoffset: 0; }
