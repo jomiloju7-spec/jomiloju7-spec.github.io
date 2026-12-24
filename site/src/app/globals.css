@@ -267,7 +267,7 @@ li[data-seen] .tag { animation: swing 2s linear; }
   .hero-stage { display: block; margin-top: 20px; padding-inline: 0; }
   .name-wide { display: none; }
   .name-tall { display: block; padding-inline: 12px; }
-  .hero-intro { width: auto; max-width: 480px; margin: 72px 20px 0 76px; font-size: 18px; }
+  .hero-intro { justify-self: start; width: auto; max-width: 480px; margin: 72px 20px 0 76px; font-size: 18px; }
   .badges { flex-wrap: wrap; gap: 16px 28px; margin: 24px 20px 0 76px; }
 
   .split-filter, .split, .wrap-both.split, .wrap-left.split, .about, .contact, .about dl { grid-template-columns: minmax(0, 1fr); gap: 24px; }
