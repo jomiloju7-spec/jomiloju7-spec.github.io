@@ -213,7 +213,8 @@ export function routePipe(root: HTMLElement, desktop: boolean): Route | null {
         if (last && Math.abs(box(last[0]).top - box(slot).top) < 4) last.push(slot);
         else rows.push([slot]);
       }
-      rows.forEach((r, i) => row(r, el.dataset.dir === 'ltr', i === 0 ? above(el) : box(r[0]).top - gap));
+      // A second row in the same section turns just above itself, not above the section.
+      rows.forEach((r, i) => row(r, el.dataset.dir === 'ltr', i === 0 && at().y <= above(el) + 1 ? above(el) : box(r[0]).top - gap));
     } else if (kind === 'manifold') {
       const taps = [...el.querySelectorAll('[data-tap]')].map(box);
       if (!desktop) taps.forEach((t) => branch(laneX.left, t.cy, t.left - 14, t.cy));

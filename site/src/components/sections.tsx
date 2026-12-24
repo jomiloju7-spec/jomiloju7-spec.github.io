@@ -1,7 +1,7 @@
 import * as c from '@/data/content';
 import type { Experience, LabEntry, Logo, Project, Tag } from '@/data/content';
 import { withCount } from '@/lib/text';
-import { Drawing, Filter, Porthole, Window } from './art';
+import { Drawing, Energy, Filter, Porthole, TurbineMark, Window } from './art';
 import { ContactValve } from './contact-valve';
 import { DegreeGauge } from './degree-gauge';
 import { Header } from './header';
@@ -41,7 +41,7 @@ export function Hero() {
         <ul className="badges">
           {c.hero.badges.map((b) => (
             <li key={b.lines[0]}>
-              <LogoMark logo={b.logo} h={44} w={46} />
+              {b.logo ? <LogoMark logo={b.logo} h={44} w={46} /> : <TurbineMark />}
               <span>{b.lines[0]}<br />{b.lines[1]}</span>
             </li>
           ))}
@@ -51,29 +51,22 @@ export function Hero() {
   );
 }
 
-function JobText({ job }: { job: Experience }) {
-  return (
-    <>
-      <p><b>{job.role}, {job.org}</b></p>
-      <p>{job.period}</p>
-      <p>{job.summary}</p>
-    </>
-  );
-}
-
-export function FilterSection({ job, ground, id }: { job: Experience; ground: Ground; id?: string }) {
+/** One large drawing beside its text. */
+export function FeatureSection({ job, ground, id, afterRow }: { job: Experience; ground: Ground; id?: string; afterRow?: boolean }) {
+  const Art = job.art === 'energy' ? Energy : Filter;
   return (
     <section id={id} className={ground}>
-      <div className="wrap wrap-right split-filter">
+      <div className={`wrap wrap-right split-filter ${afterRow ? 'after-row' : ''}`}>
         <div className="filter-text">
-          <h2>{job.headline}</h2>
+          <h2>{job.role}</h2>
           <div className="job-head">
             {job.logo && <LogoMark logo={job.logo} h={60} w={116} />}
-            <p><b>{job.role}, {job.org}</b><br />{job.period}</p>
+            <p><b>{job.org}</b><br />{job.period}</p>
           </div>
           <p>{job.summary}</p>
+          {job.more && <p>{job.more}</p>}
         </div>
-        <Filter label={job.artLabel} />
+        <Art label={job.artLabel} />
       </div>
     </section>
   );
@@ -84,15 +77,19 @@ export function JobsSection({ jobs, ground, id }: { jobs: Experience[]; ground: 
     <section id={id} className={ground}>
       <div className="wrap wrap-both rows">
         {pairs(jobs).map((row) => (
-          <div className="row" data-pipe="row" data-count={row.length} key={row[0].headline}>
+          <div className="row" data-pipe="row" data-count={row.length} key={row[0].role}>
             {row.map((job) => (
-              <article className="cell" key={job.headline}>
+              <article className="cell" key={job.role}>
                 <Drawing art={job.art} />
                 <div className="cell-text">
-                  <h2 className="h3">{job.headline}</h2>
+                  <h2 className="h3">{job.role}</h2>
                   <div className="job">
                     {job.logo && <span className="logo-plate"><LogoMark logo={job.logo} h={60} w={104} /></span>}
-                    <div><JobText job={job} /></div>
+                    <div>
+                      <p><b>{job.org}</b></p>
+                      <p>{job.period}</p>
+                      <p>{job.summary}</p>
+                    </div>
                   </div>
                 </div>
               </article>
@@ -106,9 +103,12 @@ export function JobsSection({ jobs, ground, id }: { jobs: Experience[]; ground: 
 
 export function LabSection({ entries, ground }: { entries: LabEntry[]; ground: Ground }) {
   return (
-    <section className={ground}>
+    <section id="laboratory" className={ground}>
       <div className="wrap wrap-both">
-        <h2>{withCount(c.lab.heading, entries.length)}</h2>
+        <div className="lab-head">
+          <h2>{c.lab.heading}</h2>
+          <p>{withCount(c.lab.intro, entries.length)}</p>
+        </div>
         <div className="rows lab-rows">
           {pairs(entries).map((row) => (
             <div className="row" data-pipe="row" data-dir="ltr" data-count={row.length} key={row[0].title}>
@@ -116,8 +116,14 @@ export function LabSection({ entries, ground }: { entries: LabEntry[]; ground: G
                 <article className="cell" key={entry.title}>
                   <Drawing art={entry.art} />
                   <div className="cell-text">
-                    <h3>{entry.title}</h3>
-                    <p>{entry.summary}</p>
+                    <h3>{entries.indexOf(entry) + 1}. {entry.title}</h3>
+                    <p>{entry.date}</p>
+                    <dl>
+                      <div><dt>The question</dt><dd>{entry.question}</dd></div>
+                      <div><dt>Method</dt><dd>{entry.did}</dd></div>
+                      {entry.result && <div><dt>Results</dt><dd>{entry.result}</dd></div>}
+                      <div><dt>Why it matters</dt><dd>{entry.matters}</dd></div>
+                    </dl>
                   </div>
                 </article>
               ))}
@@ -129,16 +135,16 @@ export function LabSection({ entries, ground }: { entries: LabEntry[]; ground: G
   );
 }
 
-/** Projects take turns: the pipe runs right to left, then left to right. */
+/** Projects take turns: the pipe runs left to right, then right to left. */
 export function ProjectSection({ project, index, ground, id }: { project: Project; index: number; ground: Ground; id?: string }) {
-  const side = index % 2 ? 'left' : 'right';
+  const side = index % 2 ? 'right' : 'left';
   return (
     <section id={id} className={ground} data-pipe="lane" data-side={side}>
       <div className={`wrap ${side === 'left' ? 'wrap-left' : 'wrap-right'} split`}>
-        <h2>{project.headline}</h2>
+        <h2>{project.kind}: {project.title}</h2>
         <div className="project-text">
           <p>{project.description}</p>
-          {!project.stages && <p>Built with {project.tech.join(', ')}.</p>}
+          <p>Built with {project.tech.join(', ')}.</p>
           {project.link && <p><a className="button button-ink" href={project.link.href}>{project.link.label}</a></p>}
         </div>
       </div>
@@ -264,7 +270,7 @@ export function ContactSection() {
           <p>{c.contact.blurb}</p>
           <p className="buttons">
             <a className="button button-valve" href={`mailto:${c.profile.email}`}>Email me</a>
-            <a className="button button-white" href={c.profile.resumeUrl}>Download my CV</a>
+            <a className="button button-white" href={c.profile.resumeUrl}>Download CV</a>
           </p>
         </div>
         <ContactValve />

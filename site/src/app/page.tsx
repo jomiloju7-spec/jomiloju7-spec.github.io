@@ -5,7 +5,7 @@ import {
   CertificationsSection,
   ContactSection,
   EducationSection,
-  FilterSection,
+  FeatureSection,
   Footer,
   type Ground,
   HackathonsSection,
@@ -17,11 +17,13 @@ import {
 } from '@/components/sections';
 import { certifications, experience, type Experience, hackathons, lab, projects } from '@/data/content';
 
-/** A `filter` entry gets a section to itself. Neighbours without one share a section. */
+const isFeature = (job: Experience) => job.art === 'filter' || job.art === 'energy';
+
+/** An entry with a large drawing gets a section to itself. Other neighbours share one. */
 function groupJobs(jobs: Experience[]) {
   const groups: Experience[][] = [];
   jobs.forEach((job, i) => {
-    if (job.art !== 'filter' && i > 0 && jobs[i - 1].art !== 'filter') groups[groups.length - 1].push(job);
+    if (!isFeature(job) && i > 0 && !isFeature(jobs[i - 1])) groups[groups.length - 1].push(job);
     else groups.push([job]);
   });
   return groups;
@@ -38,12 +40,19 @@ export default function Home() {
     sections.push(draw(last));
   };
 
-  groupJobs(experience).forEach((group, i) => {
-    const id = i === 0 ? 'experience' : undefined;
-    if (group[0].art === 'filter') add('pale', (g) => <FilterSection key={`job-${i}`} job={group[0]} ground={g} id={id} />);
-    else add('sky', (g) => <JobsSection key={`job-${i}`} jobs={group} ground={g} id={id} />);
-  });
-  if (lab.entries.length) add('pale', (g) => <LabSection key="lab" entries={lab.entries} ground={g} />);
+  // Engineering roles first, then the laboratory work, then everything else.
+  const addJobs = (jobs: Experience[], key: string, first: boolean, belowLab: boolean) =>
+    groupJobs(jobs).forEach((group, i) => {
+      const id = first && i === 0 ? 'experience' : undefined;
+      if (isFeature(group[0])) {
+        add('pale', (g) => <FeatureSection key={`${key}-${i}`} job={group[0]} ground={g} id={id} afterRow={belowLab && i === 0} />);
+      } else add('sky', (g) => <JobsSection key={`${key}-${i}`} jobs={group} ground={g} id={id} />);
+    });
+  const engineering = experience.filter((job) => job.engineering);
+  const others = experience.filter((job) => !job.engineering);
+  addJobs(engineering, 'engineering', true, false);
+  if (lab.entries.length) add('sky', (g) => <LabSection key="lab" entries={lab.entries} ground={g} />);
+  addJobs(others, 'job', engineering.length === 0, lab.entries.length > 0);
   projects.forEach((p, i) =>
     add('mint', (g) => <ProjectSection key={p.slug} project={p} index={i} ground={g} id={i === 0 ? 'projects' : undefined} />),
   );

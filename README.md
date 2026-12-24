@@ -24,9 +24,9 @@ Everything on the page comes from `site/src/data/content.ts`. Add an entry to a 
 
 | To add | List | Fields |
 | --- | --- | --- |
-| A job or volunteer role | `experience` | `headline`, `role`, `org`, `period`, `summary`, optional `logo`, `art`, `artLabel` |
-| A lab or presentation | `lab.entries` | `title`, `summary`, optional `art` |
-| A project | `projects` | `slug`, `title`, `headline`, `description`, `year`, `tech`, optional `link`, `stages` |
+| A job, fellowship or volunteer role | `experience` | `role`, `org`, `period`, `summary`, optional `more`, `logo`, `art`, `artLabel`, `engineering` |
+| Laboratory work | `lab.entries` | `title`, `date`, `question`, `did`, `matters`, optional `result`, `art` |
+| A project | `projects` | `slug`, `title`, `kind`, `description`, `year`, `tech`, optional `link`, `stages` |
 | A skill group | `skills.groups` | `group`, `items` |
 | A certification | `certifications.entries` | `name`, `issuer`, `year`, optional `logo` |
 | A hackathon | `hackathons.entries` | `name`, `issuer`, `year`, optional `logo` |
@@ -39,7 +39,11 @@ For example, a certification:
 { name: 'Process Simulation Basics', issuer: 'AIChE', year: '2027', logo: logos.aiche },
 ```
 
-**Drawings (`art`).** `filter`, `pen` and `camera` suit jobs, `step` and `venturi` suit lab entries. Leave `art` out for a plain pipe with a gauge. A `filter` entry gets a section to itself; `artLabel` is the caption above it.
+**Drawings (`art`).** `energy`, `filter`, `pen` and `camera` suit jobs, `step` and `venturi` suit lab entries. Leave `art` out for a plain pipe with a gauge. `energy` and `filter` entries get a section to themselves; `artLabel` is the caption above the drawing.
+
+**Order.** Roles marked `engineering: true` come first, then the laboratory work, then the other roles.
+
+**Writing.** Write like a CV: start with a verb and leave out "I". Headings say plainly what each thing is. Explain a technical term the first time it appears.
 
 **Project stages.** Each stage is an inspection window: `{ name, does, icon }`, where `icon` is `lock`, `bars`, `branch` or `gauge`. A project without `stages` gets one gauge window.
 
@@ -47,9 +51,9 @@ For example, a certification:
 
 **Dates.** The degree gauge fills from `education.start` to the visitor's date. Change `start` and `end` there.
 
-**Intros.** Check the sentence under a heading still holds after adding to a list. The Hackathons one mentions 2026 and one finalist place.
+**Intros.** Check the sentence under a heading still holds after adding to a list. The Hackathons one mentions one finalist place.
 
-**CV and photo.** Replace `site/public/resume.pdf` and `site/public/portrait.jpg`.
+**CV, photo and share image.** Replace `site/public/resume.pdf`, `site/public/portrait.jpg` and `site/public/share.png` (1200 x 630, the picture shown when the link is shared).
 
 ## How the pipe works
 
